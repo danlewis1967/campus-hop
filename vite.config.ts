@@ -29,9 +29,11 @@ function offline(): Plugin {
         return statSync(p).isDirectory() ? walk(p) : [p];
       });
       const files = walk(root).filter((f) => !/sw\.js$/.test(f));
+      // index.html is kept under './' only: the host redirects /index.html there.
+      const kept = files.filter((f) => !f.endsWith('index.html'));
       const hash = createHash('sha256');
       files.forEach((f) => hash.update(readFileSync(f)));
-      const list = ['./', ...files.map((f) => `./${relative(root, f).replace(/\\/g, '/')}`)];
+      const list = ['./', ...kept.map((f) => `./${relative(root, f).replace(/\\/g, '/')}`)];
       const sw = join(root, 'sw.js');
       writeFileSync(sw, readFileSync(sw, 'utf8')
         .replace('__VERSION__', hash.digest('hex').slice(0, 10))
