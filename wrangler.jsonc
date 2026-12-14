@@ -1,0 +1,7 @@
+// Published as a Cloudflare Worker that serves the built files.
+{
+  "name": "campus-hop",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "campus.dansailab.org", "custom_domain": true }]
+}
